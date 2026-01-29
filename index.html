@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Code.esi</title>
+  <link rel="stylesheet" href="page.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    h1, h2 {
+      color: goldenrod;
+    }
+
+    .ascii-art {
+      font-family: 'Courier New', monospace;
+      font-size: 16px;
+      line-height: 1.1;
+      color: goldenrod;
+      text-align: center;
+      margin: 20px auto;
+      white-space: pre;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 15px;
+      border-radius: 8px;
+      max-width: 400px;
+      border: 1px solid rgba(218, 165, 32, 0.3);
+    }
+
+    .copyright-ascii {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      color: #aaa;
+      text-align: center;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+
+<body id="top">
+
+<header class="glass fade-in">
+  <img src="codelogo.jpeg" alt="Logo Code.esi" class="profile">
+  <h1 class="glow-text">Code.esi</h1>
+  <p class="subtitle">Club of Data Engineers • ESI</p>
+</header>
+
+<nav class="fade-in">
+  <ul>
+    <li><a href="#accueil" onclick="showPage('accueil')">Accueil</a></li>
+    <li><a href="#competences" onclick="showPage('competences')">Compétences</a></li>
+    <li><a href="#membres" onclick="showPage('membres')">Membres</a></li>
+    <li><a href="#contact" onclick="showPage('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<aside class="qrcode bounce">
+  <img src="images/qrcode.png" alt="QR GitHub Code.esi">
+</aside>
+
+<main>
+
+<section id="accueil" class="page card fade-in active">
+  <h2>À propos</h2>
+  <p>
+    Code.esi est le club officiel des data engineers à ESI. Notre objectif est
+    de former des étudiants aux métiers du Data Engineering, du développement
+    web et des technologies modernes.
+  </p>
+  <p>
+    Chaque membre a la possibilité de contribuer à des projets réels,
+    apprendre des outils de data science et collaborer en équipe.
+  </p>
+
+  <h2>Nos valeurs</h2>
+  <ul class="values">
+    <li>Innovation et créativité</li>
+    <li>Collaboration et entraide</li>
+    <li>Excellence technique</li>
+    <li>Partage des connaissances</li>
+    <li>Éthique et responsabilité</li>
+  </ul>
+</section>
+
+<section id="competences" class="page card fade-in">
+  <h2>Nos compétences</h2>
+  <div class="grid">
+    <div>Python</div>
+    <div>SQL</div>
+    <div>Machine Learning</div>
+    <div>Data Analysis</div>
+    <div>Web Development</div>
+    <div>Git & GitHub</div>
+  </div>
+</section>
+
+<section id="membres" class="page card fade-in">
+  <h2>Membres</h2>
+  <table>
+    <tr>
+      <th>Nom</th>
+      <th>Rôle</th>
+      <th>Projet principal</th>
+    </tr>
+    <tr>
+      <td>Aya</td>
+      <td>Présidente</td>
+      <td>Analyse Data</td>
+    </tr>
+    <tr>
+      <td>Nadia</td>
+      <td>Responsable médias</td>
+      <td>Dashboard Web</td>
+    </tr>
+    <tr>
+      <td>Ali</td>
+      <td>Développeur</td>
+      <td>Mini Apps</td>
+    </tr>
+    <tr>
+      <td>Sara</td>
+      <td>Data Analyst</td>
+      <td>Machine Learning</td>
+    </tr>
+  </table>
+
+  <h2>Activités du club</h2>
+  <p>
+    Ateliers, présentations, hackathons, projets collaboratifs
+    et partage des connaissances.
+  </p>
+</section>
+
+<section id="contact" class="page card fade-in">
+  <h2>Nous contacter</h2>
+  <p>
+    Pour rejoindre le club ou proposer un projet, contactez-nous :<BR/>
+    mehdierrabiy532@gmail.com
+  </p>
+
+  <div class="buttons">
+    <a href="mailto:code.esi@esi.edu.dz"><button>Email</button></a>
+    <a href="#top"><button>⬆ Haut de page</button></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="ascii-art">
+   ██████╗  ██████╗ ██████╗ ███████╗
+  ██╔═══██╗██╔═══██╗██╔══██╗██╔════╝
+  ██║   ██║██║   ██║██████╔╝█████╗  
+  ██║   ██║██║   ██║██╔═══╝ ██╔══╝  
+  ╚██████╔╝╚██████╔╝██║     ███████╗
+   ╚═════╝  ╚═════╝ ╚═╝     ╚══════╝
+  </div>
+  <div class="copyright-ascii">©️ Code.esi 2026</div>
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => {
+      p.classList.remove('active');
+    });
+    document.getElementById(id).classList.add('active');
+  }
+
+  const faders = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.classList.add('appear');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  faders.forEach(f => observer.observe(f));
+</script>
+
+</body>
+</html>
